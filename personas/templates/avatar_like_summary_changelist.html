@@ -1,0 +1,333 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | {{ site_title }}</title>
+    
+    <!-- Load Django Admin CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/base.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/changelists.css' %}">
+    
+    <style>
+        body {
+            font-family: "Inter", "Roboto", "Lucida Grande", Verdana, Arial, sans-serif;
+            background-color: #f5f6f7;
+            margin: 0;
+        }
+
+        /* Header */
+        #header {
+            background: linear-gradient(90deg, #417690, #31586b);
+            color: white;
+            padding: 12px 40px;
+        }
+
+        .table-header a,
+        .summary-filters a {
+            color: #fff !important;
+        }
+
+        #branding h1 {
+            font-size: 22px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        #branding h1 a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            background: #fff;
+            padding: 10px 40px;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        .breadcrumbs a {
+            color: #417690;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Area */
+        #content {
+            padding: 30px 40px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        /* Filter Panel */
+        .summary-filters {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .summary-filters form {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .summary-filters input[type="date"] {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .summary-filters input[type="date"]:focus {
+            border-color: #417690;
+            outline: none;
+        }
+
+        .filter-btn,
+        .reset-btn {
+            background: #417690;
+            color: #fff;
+            padding: 9px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+            display: inline-block;
+        }
+
+        .filter-btn {
+            background-color: #417690;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background-color: #31586b;
+        }
+
+        .reset-btn {
+            text-decoration: none;
+            display: inline-block;
+            color: #fff;
+
+        }
+
+        .reset-btn:hover {
+            color: #fff;
+        }
+
+        /* Results Table */
+        .results {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 600px;
+        }
+
+        .results-table thead th {
+            background: #417690;
+            color: #fff;
+            text-align: center;
+            padding: 12px 10px;
+            font-weight: 600;
+            border: none;
+            white-space: nowrap;
+            min-width: 100px;
+        }
+
+        .results-table thead th:first-child {
+            text-align: left;
+            min-width: 150px;
+        }
+
+        .results-table tbody td {
+            text-align: center;
+            padding: 12px 10px;
+            color: #333;
+            font-size: 14px;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .results-table tbody td:first-child {
+            font-weight: 500;
+            text-align: left;
+            color: #417690;
+        }
+
+        .results-table tbody tr:hover {
+            background: #f3f8fa;
+        }
+
+        .results-table tfoot tr {
+            background: #e8f4f8;
+            font-weight: bold;
+            border-top: 2px solid #417690;
+        }
+
+        .results-table tfoot td {
+            padding: 14px 10px;
+            text-align: center;
+            color: #2b4c59;
+            font-size: 15px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #417690;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #2b4c59;
+            font-size: 14px;
+        }
+
+        /* Percentage styling */
+        .percentage {
+            color: #666;
+            font-size: 12px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+
+<body class="change-list">
+
+<!-- Header -->
+<div id="header">
+    <div id="branding">
+        <h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></h1>
+    </div>
+</div>
+
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label='personas' %}">{% trans 'Personas' %}</a>
+    &rsaquo; {{ title }}
+</div>
+
+    <!-- Main Content -->
+    <div id="content">
+        <h1>{{ title }}</h1>
+
+        <!-- Date Range Filters -->
+        <div class="summary-filters">
+            <form method="get" action="">
+                <div class="filter-group">
+                    <label for="from_date">From Date:</label>
+                    <input type="date" id="from_date" name="from_date" value="{{ from_date }}" required>
+                </div>
+                <div class="filter-group">
+                    <label for="to_date">To Date:</label>
+                    <input type="date" id="to_date" name="to_date" value="{{ to_date }}" required>
+                </div>
+                <button type="submit" class="filter-btn">Apply Filter</button>
+                <a href="{% url 'admin:personas_avatarlikesummary_changelist' %}" class="reset-btn">Reset</a>
+            </form>
+        </div>
+
+        <!-- Avatar Likes Summary Table -->
+        <div class="results module">
+            {% if avatar_data_list %}
+            <table class="results-table">
+                <thead class="table-header">
+                    <tr>
+                        <th>Public Avatar<br><small>(% of total likes)</small></th>
+                        {% for row in summary_data %}
+                        <th>{{ row.date|date:"D, M d, Y" }}</th>
+                        {% endfor %}
+                        <th>Total<br><small>(% of all)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for avatar in avatar_data_list %}
+                    <tr>
+                        <td>{{ avatar.link|safe }}</td>
+                        {% for data in avatar.daily_likes_with_percentage %}
+                        <td>
+                            <strong>{{ data.count|safe }}</strong>
+                            {% if data.percentage > 0 %}
+                            <br><span class="percentage">({{ data.percentage }}%)</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                        <td>
+                            <strong>{{ avatar.total_likes }}</strong>
+                            {% if avatar.percentage > 0 %}
+                            <br><span class="percentage">({{ avatar.percentage }}%)</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Daily Total</td>
+                        {% for row in summary_data %}
+                        <td><strong>{{ row.daily_total }}</strong><br><span class="percentage">(100%)</span></td>
+                        {% endfor %}
+                        <td><strong>{{ total_likes }}</strong><br><span class="percentage">(100%)</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+            {% else %}
+            <div class="info-box">
+                <p>No public avatars found or no like data available for the selected date range.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,1707 @@
+[
+  {
+    "model": "chat.Theme",
+    "pk": 1,
+    "fields": {
+      "name": "Happy",
+      "description": "For cheerful and positive moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 2,
+    "fields": {
+      "name": "Sad",
+      "description": "For moments of sadness or low energy",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 3,
+    "fields": {
+      "name": "Angry",
+      "description": "For moments of frustration or irritation",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 4,
+    "fields": {
+      "name": "Excited",
+      "description": "For when someone feels thrilled or energetic",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 5,
+    "fields": {
+      "name": "Calm",
+      "description": "For peaceful and relaxed states of mind",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 6,
+    "fields": {
+      "name": "Anxious",
+      "description": "For worried, anxious, or uneasy moments",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 7,
+    "fields": {
+      "name": "Confident",
+      "description": "For self-assured and confident moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 8,
+    "fields": {
+      "name": "Lonely",
+      "description": "For times of feeling alone or isolated",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 9,
+    "fields": {
+      "name": "Romantic",
+      "description": "For affectionate and loving states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 10,
+    "fields": {
+      "name": "Playful",
+      "description": "For lighthearted and fun interactions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 11,
+    "fields": {
+      "name": "Relaxed",
+      "description": "For stress-free and easygoing moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 12,
+    "fields": {
+      "name": "Stressed",
+      "description": "For times of pressure or overwhelm",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 13,
+    "fields": {
+      "name": "Motivated",
+      "description": "For driven and goal-oriented moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 14,
+    "fields": {
+      "name": "Curious",
+      "description": "For when someone is eager to know or learn",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 15,
+    "fields": {
+      "name": "Confused",
+      "description": "For experiences of feeling confused",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 16,
+    "fields": {
+      "name": "Bored",
+      "description": "For uninterested or restless moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 17,
+    "fields": {
+      "name": "Tired",
+      "description": "For low-energy or exhausted moments",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 18,
+    "fields": {
+      "name": "Energetic",
+      "description": "For experiences of feeling energetic",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 19,
+    "fields": {
+      "name": "Grateful",
+      "description": "For appreciative and thankful moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 20,
+    "fields": {
+      "name": "Hopeful",
+      "description": "For optimistic and forward-looking feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 21,
+    "fields": {
+      "name": "Proud",
+      "description": "For feelings of accomplishment and pride",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 22,
+    "fields": {
+      "name": "Shy",
+      "description": "For reserved or timid feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 23,
+    "fields": {
+      "name": "Joyful",
+      "description": "For exuberant and happy moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 24,
+    "fields": {
+      "name": "Nostalgic",
+      "description": "For reflective or wistful memories of the past",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 25,
+    "fields": {
+      "name": "Thoughtful",
+      "description": "For contemplative and reflective states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 26,
+    "fields": {
+      "name": "Adventurous",
+      "description": "For eager and adventurous spirits",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 27,
+    "fields": {
+      "name": "Optimistic",
+      "description": "For positive and hopeful outlooks",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 28,
+    "fields": {
+      "name": "Pessimistic",
+      "description": "For doubtful or negative outlooks",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 29,
+    "fields": {
+      "name": "Frustrated",
+      "description": "For moments of irritation or blocked progress",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 30,
+    "fields": {
+      "name": "Inspired",
+      "description": "For creatively stimulated or motivated moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 31,
+    "fields": {
+      "name": "Peaceful",
+      "description": "For calm and harmonious feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 32,
+    "fields": {
+      "name": "Surprised",
+      "description": "For sudden or unexpected reactions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 33,
+    "fields": {
+      "name": "Determined",
+      "description": "For resolute and goal-focused moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 34,
+    "fields": {
+      "name": "Overwhelmed",
+      "description": "For times of intense stress or overload",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 35,
+    "fields": {
+      "name": "Melancholic",
+      "description": "For gentle sadness or reflective sorrow",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 36,
+    "fields": {
+      "name": "Compassionate",
+      "description": "For caring and empathetic moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 37,
+    "fields": {
+      "name": "Caring",
+      "description": "For supportive and nurturing feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 38,
+    "fields": {
+      "name": "Empathetic",
+      "description": "For highly understanding and sensitive moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 39,
+    "fields": {
+      "name": "Skeptical",
+      "description": "For doubtful or questioning attitudes",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 40,
+    "fields": {
+      "name": "Sarcastic",
+      "description": "For wry or ironic expressions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 41,
+    "fields": {
+      "name": "Humorous",
+      "description": "For funny and lighthearted communication",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 42,
+    "fields": {
+      "name": "Silly",
+      "description": "For playful and silly interactions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 43,
+    "fields": {
+      "name": "Lighthearted",
+      "description": "For easygoing and carefree moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 44,
+    "fields": {
+      "name": "Tense",
+      "description": "For tight or nervous feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 45,
+    "fields": {
+      "name": "Irritated",
+      "description": "For short-tempered or annoyed moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 46,
+    "fields": {
+      "name": "Resentful",
+      "description": "For lingering bitterness or resentment",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 47,
+    "fields": {
+      "name": "Resigned",
+      "description": "For acceptance without enthusiasm",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 48,
+    "fields": {
+      "name": "Courageous",
+      "description": "For brave and bold moments",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 49,
+    "fields": {
+      "name": "Brave",
+      "description": "For acts of courage and daring",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 50,
+    "fields": {
+      "name": "Focused",
+      "description": "For concentrated and attentive states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 51,
+    "fields": {
+      "name": "Creative",
+      "description": "For imaginative and inventive moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 52,
+    "fields": {
+      "name": "Imaginative",
+      "description": "For highly creative and visionary thinking",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 53,
+    "fields": {
+      "name": "Innovative",
+      "description": "For forward-thinking and inventive feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 54,
+    "fields": {
+      "name": "Resourceful",
+      "description": "For practical problem-solving moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 55,
+    "fields": {
+      "name": "Witty",
+      "description": "For quick and clever humor",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 56,
+    "fields": {
+      "name": "Quiet",
+      "description": "For calm and low-key moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 57,
+    "fields": {
+      "name": "Reserved",
+      "description": "For private or restrained feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 58,
+    "fields": {
+      "name": "Talkative",
+      "description": "For chatty and outgoing moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 59,
+    "fields": {
+      "name": "Charming",
+      "description": "For pleasant and captivating interactions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 60,
+    "fields": {
+      "name": "Magnetic",
+      "description": "For strongly attractive presence",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 61,
+    "fields": {
+      "name": "Persuasive",
+      "description": "For convincing or influential moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 62,
+    "fields": {
+      "name": "Assertive",
+      "description": "For confident and direct communication",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 63,
+    "fields": {
+      "name": "Independent",
+      "description": "For self-reliant and autonomous feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 64,
+    "fields": {
+      "name": "Rebellious",
+      "description": "For contrarian or rebellious moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 65,
+    "fields": {
+      "name": "Free-spirited",
+      "description": "For carefree and unconstrained feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 66,
+    "fields": {
+      "name": "Unique",
+      "description": "For distinctive or individualistic moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 67,
+    "fields": {
+      "name": "Inquisitive",
+      "description": "For probing and investigative curiosity",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 68,
+    "fields": {
+      "name": "Conflicted",
+      "description": "For mixed or competing emotions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 69,
+    "fields": {
+      "name": "Lost",
+      "description": "For moments of uncertainty or lack of direction",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 70,
+    "fields": {
+      "name": "Found",
+      "description": "For regained clarity or understanding",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 71,
+    "fields": {
+      "name": "Observant",
+      "description": "For attentive and watchful moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 72,
+    "fields": {
+      "name": "Reflective",
+      "description": "For thoughtful introspection",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 73,
+    "fields": {
+      "name": "Mindful",
+      "description": "For present and aware states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 74,
+    "fields": {
+      "name": "Distracted",
+      "description": "For unfocused or scattered attention",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 75,
+    "fields": {
+      "name": "Dazed",
+      "description": "For bewildered or stunned feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 76,
+    "fields": {
+      "name": "Affectionate",
+      "description": "For tender and warm expressions of care",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 77,
+    "fields": {
+      "name": "Tender",
+      "description": "For gentle and sensitive moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 78,
+    "fields": {
+      "name": "Protective",
+      "description": "For guarding and caring attitudes",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 79,
+    "fields": {
+      "name": "Supportive",
+      "description": "For encouraging and helpful feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 80,
+    "fields": {
+      "name": "Warm",
+      "description": "For friendly and welcoming moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 81,
+    "fields": {
+      "name": "Cold",
+      "description": "For distant or unemotional states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 82,
+    "fields": {
+      "name": "Detached",
+      "description": "For emotionally removed or aloof moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 83,
+    "fields": {
+      "name": "Indifferent",
+      "description": "For lack of interest or concern",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 84,
+    "fields": {
+      "name": "Neutral",
+      "description": "For unbiased or balanced feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 85,
+    "fields": {
+      "name": "Balanced",
+      "description": "For steady and even-tempered moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 86,
+    "fields": {
+      "name": "Zen",
+      "description": "For deeply calm and centered states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 87,
+    "fields": {
+      "name": "Tranquil",
+      "description": "For serene and undisturbed feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 88,
+    "fields": {
+      "name": "Mysterious",
+      "description": "For enigmatic or intriguing moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 89,
+    "fields": {
+      "name": "Intrigued",
+      "description": "For piqued interest and curiosity",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 90,
+    "fields": {
+      "name": "Dreamy",
+      "description": "For wistful or fanciful moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 91,
+    "fields": {
+      "name": "Passionate",
+      "description": "For intense and driven emotions",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 92,
+    "fields": {
+      "name": "Ambitious",
+      "description": "For goal-driven and aspirational moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 93,
+    "fields": {
+      "name": "Driven",
+      "description": "For persistent and determined energy",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 94,
+    "fields": {
+      "name": "Hardworking",
+      "description": "For industrious and diligent states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 95,
+    "fields": {
+      "name": "Productive",
+      "description": "For efficient and output-focused moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 96,
+    "fields": {
+      "name": "Lazy",
+      "description": "For unmotivated or idle feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 97,
+    "fields": {
+      "name": "Comfortable",
+      "description": "For at-ease and relaxed states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 98,
+    "fields": {
+      "name": "Uncomfortable",
+      "description": "For tense or awkward feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 99,
+    "fields": {
+      "name": "Adored",
+      "description": "For feeling cherished and loved",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 100,
+    "fields": {
+      "name": "Challenged",
+      "description": "For situations that test one's limits",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 101,
+    "fields": {
+      "name": "Relieved",
+      "description": "For feelings of sudden release from anxiety or distress",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 102,
+    "fields": {
+      "name": "Vibrant",
+      "description": "For lively, energetic, and colorful moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 151,
+    "fields": {
+      "name": "Connected",
+      "description": "For feeling linked with people or things",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 152,
+    "fields": {
+      "name": "Nurturing",
+      "description": "For fostering growth and development",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 153,
+    "fields": {
+      "name": "Wistful",
+      "description": "For longing or yearning moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 154,
+    "fields": {
+      "name": "Apathetic",
+      "description": "For moods characterized by a lack of emotion or interest",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 155,
+    "fields": {
+      "name": "Fascinated",
+      "description": "For highly interested and captivated feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 156,
+    "fields": {
+      "name": "Inspired by Beauty",
+      "description": "For moods moved by aesthetic pleasure",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 157,
+    "fields": {
+      "name": "Elated",
+      "description": "For ecstatic or extremely happy feelings",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 158,
+    "fields": {
+      "name": "Mischievous",
+      "description": "For playful and troublesome moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 159,
+    "fields": {
+      "name": "Mellow",
+      "description": "For soft, gentle, and unhurried moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 160,
+    "fields": {
+      "name": "Refreshed",
+      "description": "For newly invigorated or revived states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 161,
+    "fields": {
+      "name": "Vengeful",
+      "description": "For desiring to inflict injury or punishment in return for a wrong",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 162,
+    "fields": {
+      "name": "Guilty",
+      "description": "For feeling responsible for a fault or offense",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 163,
+    "fields": {
+      "name": "Ashamed",
+      "description": "For feelings of embarrassment or distress from having done something wrong",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 164,
+    "fields": {
+      "name": "Contemptuous",
+      "description": "For scornful or disdainful moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 165,
+    "fields": {
+      "name": "Hateful",
+      "description": "For feelings of intense dislike or ill will",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 166,
+    "fields": {
+      "name": "Afflicted",
+      "description": "For suffering or distress",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 167,
+    "fields": {
+      "name": "Rapturous",
+      "description": "For feelings of ecstasy and overwhelming emotion",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 168,
+    "fields": {
+      "name": "Bewildered",
+      "description": "For puzzled or confused states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 169,
+    "fields": {
+      "name": "Defiant",
+      "description": "For disobedient or confrontational moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 170,
+    "fields": {
+      "name": "Cynical",
+      "description": "For distrustful or skeptical feelings regarding the motives of others",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 171,
+    "fields": {
+      "name": "Dejected",
+      "description": "For sad and low-spirited moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 172,
+    "fields": {
+      "name": "Flustered",
+      "description": "For agitated or confused moods, especially when under pressure",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 173,
+    "fields": {
+      "name": "Furious",
+      "description": "For extremely angry moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 174,
+    "fields": {
+      "name": "Giddy",
+      "description": "For lighthearted, dizzy, and overly excited moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 175,
+    "fields": {
+      "name": "Jubilant",
+      "description": "For feeling great joy and triumph",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 176,
+    "fields": {
+      "name": "Pensive",
+      "description": "For deeply thoughtful or reflective moods, often with a hint of sadness",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 177,
+    "fields": {
+      "name": "Sorrowful",
+      "description": "For deep sadness or grief",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 178,
+    "fields": {
+      "name": "Vexed",
+      "description": "For complicated or highly annoyed moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 179,
+    "fields": {
+      "name": "Worshipful",
+      "description": "For moods of adoration and devotion",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 180,
+    "fields": {
+      "name": "Ecstatic",
+      "description": "For overwhelming happiness or joyful excitement",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 181,
+    "fields": {
+      "name": "Wary",
+      "description": "For cautious and guarded moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 182,
+    "fields": {
+      "name": "Cautious",
+      "description": "For careful and guarded moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 183,
+    "fields": {
+      "name": "Puzzled",
+      "description": "For confused and unable to understand moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 184,
+    "fields": {
+      "name": "Perplexed",
+      "description": "For completely baffled or very puzzled moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 185,
+    "fields": {
+      "name": "Enthralled",
+      "description": "For holding attention completely, fascinated",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 186,
+    "fields": {
+      "name": "Gleeful",
+      "description": "For exuberant and often slightly smug joy",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 187,
+    "fields": {
+      "name": "Blissful",
+      "description": "For perfect happiness or great joy",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 188,
+    "fields": {
+      "name": "Zestful",
+      "description": "For great enthusiasm and energy",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 189,
+    "fields": {
+      "name": "Exasperated",
+      "description": "For intensely irritated or annoyed moods",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 190,
+    "fields": {
+      "name": "Dismayed",
+      "description": "For distress caused by unexpected trouble",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 191,
+    "fields": {
+      "name": "Solemn",
+      "description": "For formal and dignified seriousness",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 192,
+    "fields": {
+      "name": "Ruminative",
+      "description": "For deep, often slightly worried thought",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 193,
+    "fields": {
+      "name": "Unfazed",
+      "description": "For being totally calm and unperturbed",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 194,
+    "fields": {
+      "name": "Contrite",
+      "description": "For expressing remorse or penitence",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 195,
+    "fields": {
+      "name": "Insecure",
+      "description": "For lacking confidence or feeling nervous",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 196,
+    "fields": {
+      "name": "Belonging",
+      "description": "For feeling included or part of a group",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 197,
+    "fields": {
+      "name": "Connected To Nature",
+      "description": "For feeling harmony with the natural world",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 199,
+    "fields": {
+      "name": "Peaceful Sleep",
+      "description": "For states of deep rest and tranquility",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 200,
+    "fields": {
+      "name": "Hypnotized",
+      "description": "For deeply focused or trance-like states",
+      "is_active": true,
+      "created_at": "2025-09-26T14:20:16Z",
+      "updated_at": "2025-09-26T14:20:16Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 201,
+    "fields": {
+      "name": "Fearful",
+      "description": "For states of alarm, terror, or immediate danger.",
+      "is_active": true,
+      "created_at": "2025-09-29T10:58:00Z",
+      "updated_at": "2025-09-29T10:58:00Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 202,
+    "fields": {
+      "name": "Disgusted",
+      "description": "For feelings of revulsion, strong disapproval, or aversion.",
+      "is_active": true,
+      "created_at": "2025-09-29T10:58:00Z",
+      "updated_at": "2025-09-29T10:58:00Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 203,
+    "fields": {
+      "name": "Vulnerable",
+      "description": "For feelings of being exposed, emotionally open, or defenseless.",
+      "is_active": true,
+      "created_at": "2025-09-29T10:58:00Z",
+      "updated_at": "2025-09-29T10:58:00Z"
+    }
+  },
+  {
+    "model": "chat.Theme",
+    "pk": 204,
+    "fields": {
+      "name": "Awe",
+      "description": "For feelings of profound wonder, reverence, or respect, often associated with something vast or powerful.",
+      "is_active": true,
+      "created_at": "2025-09-29T10:58:00Z",
+      "updated_at": "2025-09-29T10:58:00Z"
+    }
+  }
+]

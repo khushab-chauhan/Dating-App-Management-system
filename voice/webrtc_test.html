@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Backend-Bridged OpenAI Realtime — Test Client</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; line-height: 1.4; }
+    fieldset { border: 1px solid #ddd; padding: 10px; margin-bottom: 12px; }
+    label { display: inline-block; min-width: 110px; font-size: 14px; }
+    input[type="text"], input[type="number"] { width: 420px; max-width: 90vw; padding: 6px; }
+    .row { margin: 6px 0; }
+    button { margin: 6px 6px 6px 0; padding: 8px 16px; }
+    pre { background: #f7f7f7; padding: 10px; height: 260px; overflow-y: auto; border: 1px solid #eee; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef; margin-right: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Backend-Bridged Realtime — Test Client</h1>
+
+  <fieldset>
+    <legend>Backend & Auth</legend>
+    <div class="row">
+      <label for="backend">Backend URL:</label>
+      <input id="backend" type="text" value="http://127.0.0.1:8009" />
+    </div>
+    <div class="row">
+      <label for="jwt">JWT (Bearer):</label>
+      <input id="jwt" type="text" placeholder="paste your access token here" />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Session Params</legend>
+    <div class="row">
+      <label for="avatar">avatar_id:</label>
+      <input id="avatar" type="number" value="94" />
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <button id="start">Start Voice</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="status" disabled>Get Status</button>
+    <span id="badges"></span>
+  </div>
+
+  <pre id="log"></pre>
+
+  <script>
+    // ------- UI helpers -------
+    const $ = (id) => document.getElementById(id);
+    const log = (...args) => {
+      const el = $("log");
+      el.textContent += args.map(a => (typeof a === "string" ? a : JSON.stringify(a))).join(" ") + "\n";
+      el.scrollTop = el.scrollHeight;
+    };
+    const setBadge = (key, text) => {
+      let container = $("badges");
+      let span = container.querySelector(`[data-key="${key}"]`);
+      if (!span) {
+        span = document.createElement("span");
+        span.className = "tag";
+        span.dataset.key = key;
+        container.appendChild(span);
+      }
+      span.textContent = text;
+    };
+
+    // ------- State -------
+    let pc = null;
+    let dc = null;
+    let localStream = null;
+    let bridgeId = null;
+
+    const endpoints = () => {
+      const base = $("backend").value.replace(/\/+$/, "");
+      return {
+        START: `${base}/voice/webrtc/start/`,
+        STOP: (id) => `${base}/voice/webrtc/stop/${id}/`,
+        STATUS: (id) => `${base}/voice/webrtc/status/${id}/`,
+      };
+    };
+
+    const authHeader = () => {
+      const token = $("jwt").value.trim();
+      return token ? { "Authorization": `Bearer ${token}` } : {};
+    };
+
+    // ------- Main flow -------
+    async function start() {
+      $("start").disabled = true;
+      $("status").disabled = true;
+
+      // Create local PC
+      pc = new RTCPeerConnection({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+      });
+
+      // Remote audio playback
+      pc.ontrack = (event) => {
+        log("🎵 Remote track:", event.track.kind);
+        const audioEl = document.createElement("audio");
+        audioEl.autoplay = true;
+        audioEl.srcObject = event.streams[0];
+        document.body.appendChild(audioEl);
+      };
+
+      // DataChannel (client->backend mirror)
+      dc = pc.createDataChannel("client-events");
+      dc.onopen = () => log("📡 Data channel open");
+      dc.onmessage = (e) => {
+        // Mirror any text events from OpenAI/backend
+        try {
+          const msg = JSON.parse(e.data);
+          if (msg.type === "billing.update") {
+            // Show both segment and totals if present
+            const seg = `${msg.seconds_billed ?? 0}s / ${msg.tokens_deducted ?? 0}t`;
+            const tot = (msg.seconds_total != null && msg.tokens_total != null)
+              ? ` | total: ${msg.seconds_total}s / ${msg.tokens_total}t`
+              : "";
+            log("📨 billing.update:", seg + tot);
+            if (msg.seconds_total != null) setBadge("total-seconds", `total secs: ${msg.seconds_total}`);
+            if (msg.tokens_total != null) setBadge("total-tokens", `total tokens: ${msg.tokens_total}`);
+          } else if (msg.type === "billing.final") {
+            log("📨 billing.final:", msg);
+            if (msg.seconds_total != null) setBadge("total-seconds", `total secs: ${msg.seconds_total}`);
+            if (msg.tokens_total != null) setBadge("total-tokens", `total tokens: ${msg.tokens_total}`);
+          } else {
+            log("📨 From AI:", msg);
+          }
+        } catch {
+          log("📨 From AI:", e.data);
+        }
+      };
+
+      // Capture mic
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+      } catch (err) {
+        log("❌ Could not access microphone:", err);
+        $("start").disabled = false;
+        return;
+      }
+      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+      // Create SDP offer
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+
+      // Send to backend
+      const { START } = endpoints();
+      const body = {
+        sdp: offer.sdp,
+        type: offer.type,
+        avatar_id: Number($("avatar").value) || null
+      };
+
+      let res;
+      try {
+        res = await fetch(START, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeader(),
+          },
+          body: JSON.stringify(body)
+        });
+      } catch (err) {
+        log("❌ Bridge start network error:", err);
+        $("start").disabled = false;
+        return;
+      }
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        log("❌ Bridge start failed:", res.status, text);
+        $("start").disabled = false;
+        return;
+      }
+
+      const data = await res.json();
+      bridgeId = data.bridge_id;
+      setBadge("bridge", `bridge: ${bridgeId}`);
+      setBadge("model", `model: ${data.model}`);
+      setBadge("voice", `voice: ${data.voice}`);
+      log("✅ Bridge started:", bridgeId);
+
+      // Apply answer from backend
+      await pc.setRemoteDescription({ type: data.type, sdp: data.sdp });
+
+      $("stop").disabled = false;
+      $("status").disabled = false;
+    }
+
+    async function stop() {
+      $("stop").disabled = true;
+      $("status").disabled = true;
+
+      // Close PC + tracks locally
+      try { pc && pc.close(); } catch {}
+      try { localStream && localStream.getTracks().forEach(t => t.stop()); } catch {}
+      pc = null;
+      localStream = null;
+
+      if (!bridgeId) {
+        $("start").disabled = false;
+        return;
+      }
+
+      // Tell backend to cleanup (IMPORTANT: send Authorization)
+      const { STOP } = endpoints();
+      try {
+        const res = await fetch(STOP(bridgeId), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeader(),
+          }
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => "");
+          log("⚠️ Bridge stop returned", res.status, txt);
+        } else {
+          log("🛑 Bridge stopped:", bridgeId);
+        }
+      } catch (err) {
+        log("⚠️ Bridge stop network error:", err);
+      }
+
+      bridgeId = null;
+      setBadge("bridge", "bridge: —");
+      $("start").disabled = false;
+    }
+
+    async function getStatus() {
+      if (!bridgeId) {
+        log("ℹ️ No active bridge.");
+        return;
+      }
+      const { STATUS } = endpoints();
+      try {
+        const res = await fetch(STATUS(bridgeId), {
+          headers: {
+            "Accept": "application/json",
+            ...authHeader(),
+          }
+        });
+        const data = await res.json();
+        log("📊 Status:", data);
+        if (data.seconds_total_now != null) setBadge("total-seconds", `total secs: ${data.seconds_total_now}`);
+        if (data.tokens_total_billed != null) setBadge("total-tokens", `total tokens: ${data.tokens_total_billed}`);
+      } catch (err) {
+        log("⚠️ Status error:", err);
+      }
+    }
+
+    $("start").onclick = () => start().catch(err => {
+      log("ERROR:", err);
+      $("start").disabled = false;
+    });
+    $("stop").onclick = stop;
+    $("status").onclick = getStatus;
+  </script>
+</body>
+</html>

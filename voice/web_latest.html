@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Backend-Bridged Realtime — Client</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --card: #111827;
+      --chip: #1f2937;
+      --chip-fg: #cbd5e1;
+      --ring: #334155;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px system-ui;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 18px
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--ring);
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    label {
+      min-width: 110px;
+      color: var(--muted)
+    }
+
+    input {
+      background: #0b1020;
+      color: var(--fg);
+      border: 1px solid var(--ring);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-width: 320px
+    }
+
+    button {
+      background: #1f2937;
+      border: 1px solid var(--ring);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: #16a34a;
+      color: #052e16;
+      font-weight: 600
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      background: var(--chip);
+      color: var(--chip-fg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ring);
+      font-size: 12px
+    }
+
+    .chip.danger {
+      background: #3f1a1a;
+      color: #fecaca;
+      border-color: #7f1d1d
+    }
+
+    .meter {
+      font-variant-numeric: tabular-nums
+    }
+
+    pre {
+      margin: 0;
+      background: #0b1020;
+      border: 1px solid var(--ring);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 220px;
+      max-height: 320px;
+      overflow: auto;
+      white-space: pre-wrap
+    }
+
+    audio {
+      display: block;
+      margin-top: 8px
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Backend-Bridged Realtime — Client</h1>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row"><label for="backend">Backend URL</label><input id="backend" type="text"
+          value="http://192.168.0.144:8008" /></div>
+      <div class="row"><label for="jwt">JWT (Bearer)</label><input id="jwt" type="text"
+          placeholder="paste your access token here" /></div>
+      <div class="row"><label for="avatar">avatar_id</label><input id="avatar" type="number" value="352" /></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="start" class="primary">Start Call</button>
+        <button id="stop" disabled>Stop</button>
+        <div class="chips" id="badges">
+          <span class="chip" id="chip-bridge">bridge: —</span>
+          <span class="chip" id="chip-model">model: —</span>
+          <span class="chip" id="chip-voice">voice: —</span>
+          <span class="chip meter" id="chip-min">minutes billed: 0</span>
+          <span class="chip meter" id="chip-timer">call time: 00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <pre id="log"></pre>
+      <div id="audio-host"></div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const log = (...args) => {
+      const el = $("log");
+      el.textContent += args.map(a => (typeof a === "string" ? a : JSON.stringify(a))).join(" ") + "\n";
+      el.scrollTop = el.scrollHeight;
+    };
+    const setText = (id, text) => $(id).textContent = text;
+
+    const endpoints = () => {
+      const base = $("backend").value.replace(/\/+$/, "");
+      return {
+        START: `${base}/voice/webrtc/start/`,
+        STOP: (id) => `${base}/voice/webrtc/stop/${encodeURIComponent(id)}/`,
+        TURN: `${base}/voice/webrtc/turn-ice/`, // try without trailing slash first
+      };
+    };
+    const authHeader = () => { const token = $("jwt").value.trim(); return token ? { "Authorization": `Bearer ${token}` } : {}; };
+
+    async function fetchTurnIce() {
+      const { TURN } = endpoints();
+      const res = await fetch(TURN, { headers: { "Accept": "application/json", ...authHeader() } });
+      if (!res.ok) throw new Error(`TURN fetch failed: ${res.status}`);
+      return res.json();
+    }
+
+    let pc = null, dc = null, localStream = null, bridgeId = null, callStartAt = null, timerId = null, audioEl = null, remoteStream = null, stopInProgress = false;
+
+    function startTimer() { callStartAt = Date.now(); timerId = setInterval(() => { const s = Math.floor((Date.now() - callStartAt) / 1000); const mm = String(Math.floor(s / 60)).padStart(2, "0"); const ss = String(s % 60).padStart(2, "0"); setText("chip-timer", `call time: ${mm}:${ss}`); }, 1000); }
+    function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; setText("chip-timer", "call time: 00:00"); callStartAt = null; }
+
+    async function start() {
+      $("start").disabled = true;
+      log("Starting call...");
+
+      // 1) Get ICE servers from backend
+      let iceServers = [];
+      try {
+        const ice = await fetchTurnIce();
+        // Map backend response into WebRTC format
+        iceServers = (ice.urls || []).map(u => ({ urls: u, username: ice.username, credential: ice.credential }));
+        log("✅ Using ICE servers:", JSON.stringify(iceServers, null, 2));
+      } catch (e) {
+        log("❌ Failed to fetch ICE servers:", e);
+        $("start").disabled = false;
+        return;
+      }
+
+      // 2) Create RTCPeerConnection
+      pc = new RTCPeerConnection({ iceServers });
+
+      pc.onicegatheringstatechange = () => log("iceGatheringState:", pc.iceGatheringState);
+      pc.oniceconnectionstatechange = () => log("iceConnectionState:", pc.iceConnectionState);
+      pc.onconnectionstatechange = () => log("connectionState:", pc.connectionState);
+      pc.onicecandidate = (e) => { if (e.candidate) { log("ICE cand:", e.candidate.candidate); } else { log("ICE gathering finished."); } };
+
+      // 3) Remote audio playback
+      pc.ontrack = (event) => {
+        log("🎵 Remote track:", event.track.kind);
+        if (!audioEl) { audioEl = document.createElement("audio"); audioEl.autoplay = true; $("audio-host").appendChild(audioEl); }
+        if (!remoteStream) remoteStream = new MediaStream();
+        remoteStream.addTrack(event.track);
+        audioEl.srcObject = remoteStream;
+      };
+
+      // 4) DataChannel for server events
+      dc = pc.createDataChannel("client-events");
+      dc.onopen = () => log("📡 Data channel open");
+      dc.onclose = () => log("📡 Data channel closed");
+      dc.onmessage = (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          if (msg.type === "server.billing_tick") {
+            setText("chip-min", `minutes billed: ${msg.minute ?? "?"}`);
+            log("⏱️ Billed minute:", msg.minute, "deducted:", msg.deducted);
+          } else if (msg.type === "server.hangup") {
+            log("📨 Event:", msg);
+            const reason = msg.reason || "server_end";
+            log("🛑 Server hangup:", reason, msg.detail || {});
+            stop(true);
+          } else {
+            log("📨 Event:", msg);
+          }
+        } catch {
+          log("📨 Text:", e.data);
+        }
+      };
+
+      // 5) Mic
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch (err) { log("❌ Could not access microphone:", err); $("start").disabled = false; return; }
+      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+      // 6) Offer
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await new Promise((res) => pc.iceGatheringState === "complete" ? res() : pc.addEventListener("icegatheringstatechange", () => pc.iceGatheringState === "complete" && res()));
+
+      // 7) Call backend
+      const { START } = endpoints();
+      const res = await fetch(START, { method: "POST", headers: { "Content-Type": "application/json", ...authHeader() }, body: JSON.stringify({ sdp: pc.localDescription.sdp, type: pc.localDescription.type, avatar_id: Number($("avatar").value) || null }) });
+      if (!res.ok) { log("❌ Bridge start failed:", res.status, await res.text()); $("start").disabled = false; return; }
+      const data = await res.json();
+      bridgeId = data.bridge_id;
+      setText("chip-bridge", `bridge: ${bridgeId}`);
+      setText("chip-model", `model: ${data.model}`);
+      setText("chip-voice", `voice: ${data.voice}`);
+      log("✅ Bridge started:", bridgeId);
+
+      // 8) Apply backend answer
+      await pc.setRemoteDescription({ type: data.type, sdp: data.sdp });
+
+      $("stop").disabled = false;
+      startTimer();
+    }
+
+    async function stop(serverInitiated = false) {
+      if (stopInProgress) return; stopInProgress = true;
+      $("stop").disabled = true;
+      try { pc && pc.close(); } catch { } try { localStream && localStream.getTracks().forEach(t => t.stop()); } catch { }
+      pc = null; localStream = null; stopTimer();
+      if (bridgeId) { const { STOP } = endpoints(); try { await fetch(STOP(bridgeId), { method: "POST", headers: { "Content-Type": "application/json", ...authHeader() } }); log(serverInitiated ? "🛑 Call ended by server" : "🛑 Call stopped"); } catch (err) { log("⚠️ Bridge stop error:", err); } }
+      bridgeId = null; setText("chip-bridge", "bridge: —"); setText("chip-model", "model: —"); setText("chip-voice", "voice: —"); setText("chip-min", "minutes billed: 0");
+      $("start").disabled = false; stopInProgress = false;
+    }
+
+    $("start").onclick = () => start().catch(err => { log("ERROR:", err); $("start").disabled = false; });
+    $("stop").onclick = () => stop(false);
+    window.addEventListener("beforeunload", () => { if (bridgeId) navigator.sendBeacon?.(endpoints().STOP(bridgeId), new Blob([], { type: "application/json" })); });
+  </script>
+</body>
+
+</html>

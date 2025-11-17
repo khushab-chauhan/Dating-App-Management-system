@@ -1,0 +1,323 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | {{ site_title }}</title>
+    
+    <!-- Load Django Admin CSS -->
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/base.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/changelists.css' %}">
+    
+    <style>
+        body {
+            font-family: "Inter", "Roboto", "Lucida Grande", Verdana, Arial, sans-serif;
+            background-color: #f5f6f7;
+            margin: 0;
+        }
+
+        /* Header */
+        #header {
+            background: linear-gradient(90deg, #417690, #31586b);
+            color: white;
+            padding: 12px 40px;
+        }
+
+        #branding h1 {
+            font-size: 22px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        #branding h1 a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            background: #fff;
+            padding: 10px 40px;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        .breadcrumbs a {
+            color: #417690;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Area */
+        #content {
+            padding: 30px 40px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        /* Filter Panel */
+        .summary-filters {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .summary-filters form {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .filter-group input[type="date"] {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+            transition: border 0.2s;
+        }
+
+        .filter-group input[type="date"]:focus {
+            border-color: #417690;
+            outline: none;
+        }
+
+        .filter-btn, .reset-btn {
+            background: #417690;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .reset-btn {
+            background: #417690;
+            color: #fff !important;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover, .reset-btn:hover {
+            background: #31586b;
+        }
+
+        .reset-btn {
+            text-decoration: none;
+            display: inline-block;
+            color: #fff;
+        }
+
+        /* Table Styling */
+        .results {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .results-table thead th {
+            background: #417690;
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .results-table tbody tr {
+            border-bottom: 1px solid #e6e6e6;
+            transition: background 0.2s;
+        }
+
+        .results-table tbody tr:hover {
+            background: #f3f8fa;
+        }
+
+        .results-table td {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .results-table td:first-child {
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .results-table tfoot tr {
+            background: #e8f4f8;
+            font-weight: bold;
+            border-top: 2px solid #417690;
+        }
+
+        .results-table tfoot td {
+            padding: 12px;
+            text-align: center;
+            color: #2b4c59;
+        }
+
+        /* Tooltip styling */
+        .results-table span[title] {
+            cursor: help;
+            border-bottom: 1px dotted #999;
+            transition: color 0.2s;
+        }
+
+        .results-table span[title]:hover {
+            color: #417690;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .summary-filters form {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-group input[type="date"] {
+                min-width: 100%;
+            }
+
+            .results-table th, .results-table td {
+                font-size: 13px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="{% if is_popup %}popup {% endif %}{% block bodyclass %}{% endblock %}" data-admin-utc-offset="{% now "Z" %}">
+
+<!-- Header -->
+<div id="header">
+    <div id="branding">
+        <h1 id="site-name"><a href="/admin/">{{ site_header|default:_('Django administration') }}</a></h1>
+    </div>
+</div>
+
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <a href="/admin/">{% trans 'Home' %}</a>
+    &rsaquo; <a href="/admin/{{ app_label }}/">{{ app_label|capfirst|escape }}</a>
+    &rsaquo; {{ title }}
+</div>
+
+<!-- Main Content -->
+<div id="content">
+    <h1>{{ title }}</h1>
+    
+    <!-- Date Range Filters -->
+    <div class="summary-filters">
+        <form method="get" action="">
+            <div class="filter-group">
+                <label for="from_date">From Date:</label>
+                <input type="date" id="from_date" name="from_date" value="{{ from_date }}" required>
+            </div>
+            <div class="filter-group">
+                <label for="to_date">To Date:</label>
+                <input type="date" id="to_date" name="to_date" value="{{ to_date }}" required>
+            </div>
+            <button type="submit" class="filter-btn">Apply Filter</button>
+            <a href="{% url 'admin:account_usersummary_changelist' %}" class="reset-btn">Reset</a>
+        </form>
+        <!-- display total user with ui here -->
+    </div>
+    
+    <!-- Results Table -->
+    <div class="results module">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Guest Users<br><small>(% of total users)</small></th>
+                    <th>Guest Users with Avatars<br><small>(% of guest users)</small></th>
+                    <th>Registered Users<br><small>(% of total users)</small></th>
+                    <th>Users with Avatars<br><small>(% of registered users)</small></th>
+                    <th>Users who Sent Messages<br><small>(% of registered users)</small></th>
+                    <th>Users who Made Voice Calls<br><small>(% of registered users)</small></th>
+                    <th>Total Users</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in summary_data %}
+                <tr>
+                    <td>{{ row.date|date:"D, M d, Y" }}</td>
+                    <td>{{ row.guest_count }} {% if row.guest_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of total users who are guest users">({{ row.guest_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ row.avatar_guest_count }} {% if row.guest_avatar_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of guest users who created avatars">({{ row.guest_avatar_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ row.registered_count }} {% if row.registered_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of total users who are registered users">({{ row.registered_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ row.avatar_count }} {% if row.user_avatar_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who created avatars">({{ row.user_avatar_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ row.message_count }} {% if row.message_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who sent messages">({{ row.message_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ row.voice_count }} {% if row.voice_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who made voice calls">({{ row.voice_percentage }}%)</span>{% endif %}</td>
+                    <td><strong>{{ row.total_count }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-message">No data available for the selected date range.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td>Total</td>
+                    <td>{{ total_guest }} {% if total_guest_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of total users who are guest users">({{ total_guest_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_guest_avatar }} {% if total_guest_avatar_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of guest users who created avatars">({{ total_guest_avatar_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_registered }} {% if total_registered_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Percentage of total users who are registered users">({{ total_registered_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_avatar }} {% if total_user_avatar_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who created avatars">({{ total_user_avatar_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_message }} {% if total_message_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who sent messages">({{ total_message_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_voice }} {% if total_voice_percentage > 0 %}<span style="color: #666; font-size: 12px;" title="Number of unique registered users who made voice calls">({{ total_voice_percentage }}%)</span>{% endif %}</td>
+                    <td>{{ total_all }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

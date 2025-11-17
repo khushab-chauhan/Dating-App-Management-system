@@ -1,0 +1,3536 @@
+[
+  {
+    "model": "personas.personatype",
+    "pk": 1,
+    "fields": {
+      "code": "girlfriend",
+      "label": "Girlfriend",
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.personatype",
+    "pk": 2,
+    "fields": {
+      "code": "boyfriend",
+      "label": "Boyfriend",
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 101,
+    "fields": {
+      "persona_type": 1,
+      "key": "age",
+      "label": "Age",
+      "description": "",
+      "sort_order": 1,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 102,
+    "fields": {
+      "persona_type": 1,
+      "key": "face_style",
+      "label": "Face Style",
+      "description": "",
+      "sort_order": 2,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 103,
+    "fields": {
+      "persona_type": 1,
+      "key": "ethnicity",
+      "label": "Ethnicity",
+      "description": "",
+      "sort_order": 3,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 104,
+    "fields": {
+      "persona_type": 1,
+      "key": "body_type",
+      "label": "Body Type",
+      "description": "",
+      "sort_order": 4,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 105,
+    "fields": {
+      "persona_type": 1,
+      "key": "hair",
+      "label": "Hair",
+      "description": "",
+      "sort_order": 5,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 106,
+    "fields": {
+      "persona_type": 1,
+      "key": "cloth",
+      "label": "Cloth",
+      "description": "",
+      "sort_order": 6,
+      "input_type": "multi",
+      "is_required": false,
+      "min_select": 0,
+      "max_select": 3,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 107,
+    "fields": {
+      "persona_type": 1,
+      "key": "character",
+      "label": "Character",
+      "description": "Personality/archetype for the companion.",
+      "sort_order": 7,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "image": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 110,
+    "fields": {
+      "persona_type": 1,
+      "key": "image_generator",
+      "label": "Image Generator",
+      "description": "Which model/style to use for image generation.",
+      "sort_order": 10,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 113,
+    "fields": {
+      "persona_type": 1,
+      "key": "tattoos",
+      "label": "Tattoos",
+      "description": "Does she have visible tattoos?",
+      "sort_order": 13,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 114,
+    "fields": {
+      "persona_type": 1,
+      "key": "hair_color",
+      "label": "Hair Color",
+      "description": "",
+      "sort_order": 14,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 115,
+    "fields": {
+      "persona_type": 1,
+      "key": "photo_style",
+      "label": "Photo Style",
+      "description": "",
+      "sort_order": 15,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 116,
+    "fields": {
+      "persona_type": 1,
+      "key": "environment",
+      "label": "Environment",
+      "description": "Background / scene setting.",
+      "sort_order": 16,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 117,
+    "fields": {
+      "persona_type": 1,
+      "key": "voice",
+      "label": "Voice",
+      "description": "Choose a voice for the female persona",
+      "sort_order": 17,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1001,
+    "fields": {
+      "trait_group": 101,
+      "key": "age001",
+      "label": "18-22",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1002,
+    "fields": {
+      "trait_group": 101,
+      "key": "age002",
+      "label": "23-27",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1003,
+    "fields": {
+      "trait_group": 101,
+      "key": "age003",
+      "label": "28-34",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1004,
+    "fields": {
+      "trait_group": 101,
+      "key": "age004",
+      "label": "35-45",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1005,
+    "fields": {
+      "trait_group": 101,
+      "key": "age005",
+      "label": "45+",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1101,
+    "fields": {
+      "trait_group": 102,
+      "key": "face001",
+      "label": "Cute & Playful",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1102,
+    "fields": {
+      "trait_group": 102,
+      "key": "face002",
+      "label": "Charming Smile",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1103,
+    "fields": {
+      "trait_group": 102,
+      "key": "face003",
+      "label": "Mysterious Look",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1104,
+    "fields": {
+      "trait_group": 102,
+      "key": "face004",
+      "label": "Sharp & Defined",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1105,
+    "fields": {
+      "trait_group": 102,
+      "key": "face005",
+      "label": "Warm & Welcoming",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1201,
+    "fields": {
+      "trait_group": 103,
+      "key": "eth001",
+      "label": "South Asian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1202,
+    "fields": {
+      "trait_group": 103,
+      "key": "eth002",
+      "label": "African Descent",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1203,
+    "fields": {
+      "trait_group": 103,
+      "key": "eth003",
+      "label": "Caucasian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1204,
+    "fields": {
+      "trait_group": 103,
+      "key": "eth004",
+      "label": "Latinx",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1205,
+    "fields": {
+      "trait_group": 103,
+      "key": "eth005",
+      "label": "East Asian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1301,
+    "fields": {
+      "trait_group": 104,
+      "key": "body001",
+      "label": "Fit & Active",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1302,
+    "fields": {
+      "trait_group": 104,
+      "key": "body002",
+      "label": "Petite & Cute",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1303,
+    "fields": {
+      "trait_group": 104,
+      "key": "body003",
+      "label": "Curvy & Bold",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1304,
+    "fields": {
+      "trait_group": 104,
+      "key": "body004",
+      "label": "Tall & Elegant",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1305,
+    "fields": {
+      "trait_group": 104,
+      "key": "body005",
+      "label": "Soft & Cozy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1306,
+    "fields": {
+      "trait_group": 104,
+      "key": "body006",
+      "label": "Athletic & Lean",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1307,
+    "fields": {
+      "trait_group": 104,
+      "key": "body007",
+      "label": "Voluptuous",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1308,
+    "fields": {
+      "trait_group": 104,
+      "key": "body008",
+      "label": "Broad Shoulders",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1401,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair001",
+      "label": "Silky Straight",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1402,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair002",
+      "label": "Voluminous Curls",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1403,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair003",
+      "label": "Short & Stylish",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1404,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair004",
+      "label": "Wavy & Wild",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1405,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair005",
+      "label": "Bold & Colored",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1406,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair006",
+      "label": "Messy Bun",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1407,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair007",
+      "label": "Braided Beauty",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1408,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair008",
+      "label": "Ponytail Look",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1409,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair009",
+      "label": "Afro Style",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1410,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair010",
+      "label": "Slick Back",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1411,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair011",
+      "label": "Beach Waves",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1412,
+    "fields": {
+      "trait_group": 105,
+      "key": "hair012",
+      "label": "Long & Flowing",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1501,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth001",
+      "label": "Trendy Casual",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1502,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth002",
+      "label": "Night Out",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1503,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth003",
+      "label": "Classy & Formal",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1504,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth004",
+      "label": "Traditional Charm",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1505,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth005",
+      "label": "Sporty Vibe",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1506,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth006",
+      "label": "Comfy Loungewear",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1507,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth007",
+      "label": "Boho Chic",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1508,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth008",
+      "label": "Street Style",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1509,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth009",
+      "label": "Ethnic Vibe",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1510,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth010",
+      "label": "Luxury Look",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1511,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth011",
+      "label": "Vintage Style",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1512,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth012",
+      "label": "Professional Attire",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1513,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth013",
+      "label": "Edgy & Rock",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1514,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth014",
+      "label": "Minimalist Chic",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1515,
+    "fields": {
+      "trait_group": 106,
+      "key": "cloth015",
+      "label": "korean style dress",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1601,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_casual",
+      "label": "Casual",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1602,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_nympho",
+      "label": "Nympho",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1603,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_girlfriend",
+      "label": "Girlfriend",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1604,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_stepmom",
+      "label": "Step Mom",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1605,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_submissive",
+      "label": "Submissive",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1606,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_lewd",
+      "label": "Lewd",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1607,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_dominatrix",
+      "label": "Dominatrix",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1608,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_innocent",
+      "label": "Innocent",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1609,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_cougar",
+      "label": "Cougar",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1610,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_gamer",
+      "label": "Gamer",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1611,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_mean",
+      "label": "Mean",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1612,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_crazy",
+      "label": "Crazy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1613,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_childhood_friend",
+      "label": "Childhood Friend",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1614,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_trans",
+      "label": "Trans",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1615,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_doctor/nurse",
+      "label": "Doctor/Nurse",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1616,
+    "fields": {
+      "trait_group": 107,
+      "key": "char_lesbian",
+      "label": "Lesbian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1701,
+    "fields": {
+      "trait_group": 110,
+      "key": "gen_default",
+      "label": "Default",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1702,
+    "fields": {
+      "trait_group": 110,
+      "key": "gen_realistic",
+      "label": "Realistic",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1703,
+    "fields": {
+      "trait_group": 110,
+      "key": "gen_amateur",
+      "label": "Amateur",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1704,
+    "fields": {
+      "trait_group": 110,
+      "key": "gen_fantasy",
+      "label": "Fantasy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1731,
+    "fields": {
+      "trait_group": 113,
+      "key": "tattoos_yes",
+      "label": "Tattoos",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1732,
+    "fields": {
+      "trait_group": 113,
+      "key": "tattoos_no",
+      "label": "No Tattoos",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1741,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_black",
+      "label": "Black",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1742,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_blonde",
+      "label": "Blonde",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1743,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_brunette",
+      "label": "Brunette",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1744,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_red",
+      "label": "Red",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1745,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_pink",
+      "label": "Pink",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1746,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_ginger",
+      "label": "Ginger",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1747,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_white",
+      "label": "White",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1748,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_purple",
+      "label": "Purple",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1749,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_rose_gold",
+      "label": "Rose Gold",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1750,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_blue",
+      "label": "Blue",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1751,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_green",
+      "label": "Green",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1752,
+    "fields": {
+      "trait_group": 114,
+      "key": "hair_orange",
+      "label": "Orange",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1761,
+    "fields": {
+      "trait_group": 115,
+      "key": "photo_waist",
+      "label": "3/4 To Waist",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1762,
+    "fields": {
+      "trait_group": 115,
+      "key": "photo_full_body",
+      "label": "Full Body",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1771,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_jungle",
+      "label": "Jungle",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1772,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_oasis",
+      "label": "Oasis",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1773,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_kitchen",
+      "label": "Kitchen",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1774,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_gym",
+      "label": "Gym",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1775,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_photo_studio",
+      "label": "Photo Studio",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1776,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_street",
+      "label": "Street",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1777,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_shower",
+      "label": "Shower",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1778,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_mountain",
+      "label": "Mountain",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1779,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_yacht",
+      "label": "Yacht",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1780,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_casino",
+      "label": "Casino",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1781,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_restaurant",
+      "label": "Restaurant",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1782,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_bathroom",
+      "label": "Bathroom",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1783,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_bedroom",
+      "label": "Bedroom",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1784,
+    "fields": {
+      "trait_group": 116,
+      "key": "env_desert",
+      "label": "Desert",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1785,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_alloy",
+      "label": "Alloy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1786,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_coral",
+      "label": "Coral",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1787,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_echo",
+      "label": "Echo",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1790,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_shimmer",
+      "label": "Shimmer",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1792,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_ballad",
+      "label": "Ballad",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1794,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_sage",
+      "label": "Sage",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1795,
+    "fields": {
+      "trait_group": 117,
+      "key": "voice_verse",
+      "label": "Verse",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 201,
+    "fields": {
+      "persona_type": 2,
+      "key": "age",
+      "label": "Age",
+      "description": "",
+      "sort_order": 1,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 202,
+    "fields": {
+      "persona_type": 2,
+      "key": "face_style",
+      "label": "Face Style",
+      "description": "",
+      "sort_order": 2,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 203,
+    "fields": {
+      "persona_type": 2,
+      "key": "ethnicity",
+      "label": "Ethnicity",
+      "description": "",
+      "sort_order": 3,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 204,
+    "fields": {
+      "persona_type": 2,
+      "key": "body_type",
+      "label": "Body Type",
+      "description": "",
+      "sort_order": 4,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 205,
+    "fields": {
+      "persona_type": 2,
+      "key": "hair",
+      "label": "Hair",
+      "description": "",
+      "sort_order": 5,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 206,
+    "fields": {
+      "persona_type": 2,
+      "key": "cloth",
+      "label": "Cloth",
+      "description": "",
+      "sort_order": 6,
+      "input_type": "multi",
+      "is_required": false,
+      "min_select": 0,
+      "max_select": 3,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 207,
+    "fields": {
+      "persona_type": 2,
+      "key": "character",
+      "label": "Character",
+      "description": "Personality/archetype for the companion.",
+      "sort_order": 7,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "image": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 208,
+    "fields": {
+      "persona_type": 2,
+      "key": "environment",
+      "label": "Environment",
+      "description": "Background / scene setting.",
+      "sort_order": 8,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 210,
+    "fields": {
+      "persona_type": 2,
+      "key": "image_generator",
+      "label": "Image Generator",
+      "description": "Which model/style to use for image generation.",
+      "sort_order": 10,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 212,
+    "fields": {
+      "persona_type": 2,
+      "key": "abs_definition",
+      "label": "Abs Definition",
+      "description": "",
+      "sort_order": 12,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 213,
+    "fields": {
+      "persona_type": 2,
+      "key": "facial_hair",
+      "label": "Facial Hair",
+      "description": "",
+      "sort_order": 13,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 214,
+    "fields": {
+      "persona_type": 2,
+      "key": "body_hair",
+      "label": "Body Hair",
+      "description": "",
+      "sort_order": 14,
+      "input_type": "single",
+      "is_required": false,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitgroup",
+    "pk": 217,
+    "fields": {
+      "persona_type": 2,
+      "key": "voice",
+      "label": "Voice",
+      "description": "Choose a voice for the male persona",
+      "sort_order": 15,
+      "input_type": "single",
+      "is_required": true,
+      "min_select": 1,
+      "max_select": 1,
+      "min_value": null,
+      "max_value": null,
+      "step": null,
+      "active": true,
+      "image": null,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2001,
+    "fields": {
+      "trait_group": 201,
+      "key": "age001",
+      "label": "18-22",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2002,
+    "fields": {
+      "trait_group": 201,
+      "key": "age002",
+      "label": "23-27",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2003,
+    "fields": {
+      "trait_group": 201,
+      "key": "age003",
+      "label": "28-34",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2004,
+    "fields": {
+      "trait_group": 201,
+      "key": "age004",
+      "label": "35-45",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2005,
+    "fields": {
+      "trait_group": 201,
+      "key": "age005",
+      "label": "45+",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2101,
+    "fields": {
+      "trait_group": 202,
+      "key": "face001",
+      "label": "Cute & Playful",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2102,
+    "fields": {
+      "trait_group": 202,
+      "key": "face002",
+      "label": "Charming Smile",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2103,
+    "fields": {
+      "trait_group": 202,
+      "key": "face003",
+      "label": "Mysterious Look",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2104,
+    "fields": {
+      "trait_group": 202,
+      "key": "face004",
+      "label": "Sharp & Defined",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2105,
+    "fields": {
+      "trait_group": 202,
+      "key": "face005",
+      "label": "Warm & Welcoming",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2201,
+    "fields": {
+      "trait_group": 203,
+      "key": "eth001",
+      "label": "South Asian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2202,
+    "fields": {
+      "trait_group": 203,
+      "key": "eth002",
+      "label": "African Descent",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2203,
+    "fields": {
+      "trait_group": 203,
+      "key": "eth003",
+      "label": "Caucasian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2204,
+    "fields": {
+      "trait_group": 203,
+      "key": "eth004",
+      "label": "Latinx",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2205,
+    "fields": {
+      "trait_group": 203,
+      "key": "eth005",
+      "label": "East Asian",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2301,
+    "fields": {
+      "trait_group": 204,
+      "key": "body001",
+      "label": "Fit & Active",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2302,
+    "fields": {
+      "trait_group": 204,
+      "key": "body002",
+      "label": "Petite & Cute",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2303,
+    "fields": {
+      "trait_group": 204,
+      "key": "body003",
+      "label": "Broad & Bold",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2304,
+    "fields": {
+      "trait_group": 204,
+      "key": "body004",
+      "label": "Tall & Elegant",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2305,
+    "fields": {
+      "trait_group": 204,
+      "key": "body005",
+      "label": "Soft & Cozy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2306,
+    "fields": {
+      "trait_group": 204,
+      "key": "body006",
+      "label": "Athletic & Lean",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2307,
+    "fields": {
+      "trait_group": 204,
+      "key": "body007",
+      "label": "Muscular",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2308,
+    "fields": {
+      "trait_group": 204,
+      "key": "body008",
+      "label": "Broad Shoulders",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2309,
+    "fields": {
+      "trait_group": 204,
+      "key": "body009",
+      "label": "Classic V-Taper",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2310,
+    "fields": {
+      "trait_group": 204,
+      "key": "body010",
+      "label": "Slender & Graceful",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2311,
+    "fields": {
+      "trait_group": 204,
+      "key": "body011",
+      "label": "Toned & Sculpted",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2401,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair001",
+      "label": "Classic Short Cut",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2402,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair002",
+      "label": "Mullet",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2403,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair003",
+      "label": "Buzz Cut",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2404,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair004",
+      "label": "Long & Flowing",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2405,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair005",
+      "label": "Curly & Voluminous",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2406,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair006",
+      "label": "Slick Back",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2407,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair007",
+      "label": "Undercut Fade",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2408,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair008",
+      "label": "ponytail man bun",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2409,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair009",
+      "label": "Spiky / Styled Up",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2410,
+    "fields": {
+      "trait_group": 205,
+      "key": "hair010",
+      "label": "Bangs/Boyish",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2501,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth001",
+      "label": "Trendy Casual",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2502,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth002",
+      "label": "Night Out",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2503,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth003",
+      "label": "Classy & Formal",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2504,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth004",
+      "label": "Traditional Charm",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2505,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth005",
+      "label": "Sporty Vibe",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2506,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth006",
+      "label": "Comfy Loungewear",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2507,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth007",
+      "label": "Boho Chic",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2508,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth008",
+      "label": "Street Style",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2509,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth009",
+      "label": "Ethnic Vibe",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2510,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth010",
+      "label": "Luxury Look",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2511,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth011",
+      "label": "Vintage Style",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2512,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth012",
+      "label": "Professional Attire",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2513,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth013",
+      "label": "Summer Casual",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2514,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth014",
+      "label": "Edgy & Rock",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2515,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth015",
+      "label": "Minimalist Sharp",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2516,
+    "fields": {
+      "trait_group": 206,
+      "key": "cloth016",
+      "label": "korean style dress",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2601,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_casual",
+      "label": "Casual",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2602,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_nympho",
+      "label": "Nympho",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2603,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_boyfriend",
+      "label": "boyfriend",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2604,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_stepdad",
+      "label": "Step Dad",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2605,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_submissive",
+      "label": "Submissive",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2606,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_lewd",
+      "label": "Lewd",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2607,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_Dominant",
+      "label": "Dominant",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2608,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_innocent",
+      "label": "Innocent",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2609,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_olderman",
+      "label": "Older Man",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2610,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_gamer",
+      "label": "Gamer",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2611,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_mean",
+      "label": "Mean",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2612,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_crazy",
+      "label": "Crazy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2613,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_childhood_friend",
+      "label": "Childhood Friend",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2614,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_trans",
+      "label": "Trans",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2615,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_doctor/nurse",
+      "label": "Doctor/Nurse",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2616,
+    "fields": {
+      "trait_group": 207,
+      "key": "char_gay",
+      "label": "Gay",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2735,
+    "fields": {
+      "trait_group": 210,
+      "key": "gen_default",
+      "label": "Default",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2736,
+    "fields": {
+      "trait_group": 210,
+      "key": "gen_realistic",
+      "label": "Realistic",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2737,
+    "fields": {
+      "trait_group": 210,
+      "key": "gen_amateur",
+      "label": "Amateur",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2738,
+    "fields": {
+      "trait_group": 210,
+      "key": "gen_fantasy",
+      "label": "Fantasy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2711,
+    "fields": {
+      "trait_group": 212,
+      "key": "abs_none",
+      "label": "None",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2712,
+    "fields": {
+      "trait_group": 212,
+      "key": "abs_soft",
+      "label": "Soft",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2713,
+    "fields": {
+      "trait_group": 212,
+      "key": "abs_4pack",
+      "label": "4-Pack",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2714,
+    "fields": {
+      "trait_group": 212,
+      "key": "abs_6pack",
+      "label": "6-Pack",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2715,
+    "fields": {
+      "trait_group": 212,
+      "key": "abs_8pack",
+      "label": "8-Pack",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2721,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_clean",
+      "label": "Clean Shaven",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2722,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_light_stubble",
+      "label": "Light Stubble",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2723,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_heavy_stubble",
+      "label": "Heavy Stubble",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2724,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_short_beard",
+      "label": "Short Beard",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2725,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_full_beard",
+      "label": "Full Beard",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2726,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_mustache",
+      "label": "Mustache",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2727,
+    "fields": {
+      "trait_group": 213,
+      "key": "facial_goatee",
+      "label": "Goatee",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2731,
+    "fields": {
+      "trait_group": 214,
+      "key": "bodyhair_none",
+      "label": "None",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2732,
+    "fields": {
+      "trait_group": 214,
+      "key": "bodyhair_light",
+      "label": "Light",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2733,
+    "fields": {
+      "trait_group": 214,
+      "key": "bodyhair_medium",
+      "label": "Moderate",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 2734,
+    "fields": {
+      "trait_group": 214,
+      "key": "bodyhair_heavy",
+      "label": "Hairy",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T19:10:00Z",
+      "updated_at": "2025-07-23T19:10:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1791,
+    "fields": {
+      "trait_group": 217,
+      "key": "voice_ash",
+      "label": "Ash",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-22T14:20:16Z",
+      "updated_at": "2025-07-22T14:20:16Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1771,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_jungle",
+      "label": "Jungle",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1872,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_oasis",
+      "label": "Oasis",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1873,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_kitchen",
+      "label": "Kitchen",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1874,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_gym",
+      "label": "Gym",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1875,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_photo_studio",
+      "label": "Photo Studio",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1876,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_street",
+      "label": "Street",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1877,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_shower",
+      "label": "Shower",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1878,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_mountain",
+      "label": "Mountain",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1879,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_yacht",
+      "label": "Yacht",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1880,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_casino",
+      "label": "Casino",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1881,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_restaurant",
+      "label": "Restaurant",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1882,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_bathroom",
+      "label": "Bathroom",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1883,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_bedroom",
+      "label": "Bedroom",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  },
+  {
+    "model": "personas.traitoption",
+    "pk": 1884,
+    "fields": {
+      "trait_group": 208,
+      "key": "env_desert",
+      "label": "Desert",
+      "image": null,
+      "audio": null,
+      "active": true,
+      "created_at": "2025-07-23T18:45:00Z",
+      "updated_at": "2025-07-23T18:45:00Z"
+    }
+  }
+]

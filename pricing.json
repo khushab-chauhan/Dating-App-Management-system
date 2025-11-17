@@ -1,0 +1,72 @@
+{
+  "token_usage": [
+    {
+      "id": 1,
+      "feature": "Chat",
+      "icon": "/static/images/message_token_use.png",
+      "tokens": "Free and Unlimited"
+    },
+    {
+      "id": 2,
+      "feature": "Voice Call",
+      "icon": "/static/images/voice_token_use.png",
+      "tokens": "5T"
+    },
+    {
+      "id": 3,
+      "feature": "Avatar Creation",
+      "icon": "/static/images/companion_token_use.png",
+      "tokens": "5T"
+    },
+    {
+      "id": 4,
+      "feature": "Image generation",
+      "icon": "/static/images/image_token_use.png",
+      "tokens": "2T"
+    }
+  ],
+  "plans": [
+    {
+      "androidProductId": "1-month-plan",
+      "iosProductId": "1_monthly_plan",
+      "name": "Monthly",
+      "price_usd": 1.99,
+      "duration": "1 Month",
+      "tokens": 10,
+      "perPlanPeriod": "PER MONTH",
+      "isSelect": false,
+      "isPopular": false
+    },
+    {
+      "androidProductId": "quarterly-plan",
+      "iosProductId": "3_monthly_plan",
+      "name": "Quarterly",
+      "price_usd": 4.99,
+      "duration": "3 Months",
+      "tokens": 50,
+      "perPlanPeriod": "PER 3 MONTHS",
+      "isSelect": true,
+      "isPopular": false
+    },
+    {
+      "androidProductId": "annually-plan",
+      "iosProductId": "1_yearly_plan",
+      "name": "Yearly",
+      "price_usd": 19.99,
+      "duration": "12 Months",
+      "tokens": 250,
+      "perPlanPeriod": "PER YEAR",
+      "isSelect": false,
+      "isPopular": true
+    }
+  ],
+  "one_time_products": [
+    {
+      "androidProductId": "100_tokens_product",
+      "iosProductId": "100_token_product",
+      "display_credit_txt": "Credits",
+      "tokens": 10,
+      "isSelect": true
+    }
+  ]
+}

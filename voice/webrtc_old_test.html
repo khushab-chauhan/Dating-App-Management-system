@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenAI Realtime WebRTC — Client</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { margin: 5px; padding: 10px 20px; }
+    pre { background: #f3f3f3; padding: 10px; height: 200px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <button id="start">Start Voice</button>
+    <button id="stop" disabled>Stop</button>
+    <pre id="log"></pre>
+  </main>
+
+  <script>
+    const SESSION_ENDPOINT = "http://127.0.0.1:8008/voice/session/";
+
+    let pc = null;
+    let localStream = null;
+
+    const log = (...args) => {
+      const logEl = document.getElementById("log");
+      logEl.textContent += args.join(" ") + "\n";
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    // Token rate map (USD per token)
+    const tokenRates = {
+      input_audio_tokens: 0.00001,
+      input_text_tokens: 0.0000006,
+      output_audio_tokens: 0.00002,
+      output_text_tokens: 0.0000024,
+      cached_text_tokens: 0.0000003,
+      cached_audio_tokens: 0.0000003,
+    };
+
+    const usageBuffer = {
+      input_audio_tokens: 0,
+      input_text_tokens: 0,
+      output_audio_tokens: 0,
+      output_text_tokens: 0,
+      cached_text_tokens: 0,
+      cached_audio_tokens: 0,
+      last_usage: null,
+    };
+
+    const calculateOpenAICost = (usage) => {
+      let cost = 0;
+      for (const [type, rate] of Object.entries(tokenRates)) {
+        cost += (usage[type] || 0) * rate;
+      }
+      return Number(cost.toFixed(8));
+    };
+
+    async function getEphemeralKey() {
+      const res = await fetch(SESSION_ENDPOINT, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json","Authorization": `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU3NDE1NzUwLCJpYXQiOjE3NTY4MTA5NTAsImp0aSI6ImQwMjY3YzA3MmFhNzQ0Mjk4YzgwM2MxNDNmMzgyYjM5IiwidXNlcl9pZCI6IjExMCJ9.C_jw6ZGZWShhSIqGvip31hTOQJsrsgz_18Ovu0WxrXs`, },
+        body: JSON.stringify({ avatar_id: 352 }),
+      });
+      if (!res.ok) throw new Error(`Session request failed: ${res.status} ${await res.text()}`);
+      return res.json();
+    }
+
+    async function start() {
+      document.getElementById("start").disabled = true;
+
+      const { client_secret, model } = await getEphemeralKey();
+      log("Got ephemeral key and model:", model);
+
+      pc = new RTCPeerConnection({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
+      });
+
+      // Play remote audio
+      pc.ontrack = (event) => {
+        log("Received track:", event.track.kind);
+        const audioEl = document.createElement("audio");
+        audioEl.autoplay = true;
+        audioEl.srcObject = event.streams[0];
+        document.body.appendChild(audioEl);
+      };
+
+      // Data channel for OpenAI events
+      const dataChannel = pc.createDataChannel("oai-events");
+      dataChannel.onopen = () => log("Data channel open");
+
+      dataChannel.onmessage = (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          
+          if (msg.type === "response.done") {
+            const usage = msg.response?.usage || {};
+
+            const inputDetails = usage.input_token_details || {};
+            const outputDetails = usage.output_token_details || {};
+            const cachedDetails = inputDetails.cached_tokens_details || {};
+
+            const inputAudio = inputDetails.audio_tokens || 0;
+            const inputText = inputDetails.text_tokens || 0;
+            const cachedAudio = cachedDetails.audio_tokens || 0;
+            const cachedText = cachedDetails.text_tokens || 0;
+            const outputAudio = outputDetails.audio_tokens || 0;
+            const outputText = outputDetails.text_tokens || 0;
+            const outputTokens = usage.output_tokens || 0;
+
+            const netInputAudio = Math.max(0, inputAudio - cachedAudio);
+            const netInputText = Math.max(0, inputText - cachedText);
+
+            usageBuffer.input_audio_tokens += netInputAudio;
+            usageBuffer.input_text_tokens += netInputText;
+            usageBuffer.cached_audio_tokens += cachedAudio;
+            usageBuffer.cached_text_tokens += cachedText;
+
+            if (outputDetails && (outputAudio || outputText)) {
+              usageBuffer.output_audio_tokens += outputAudio;
+              usageBuffer.output_text_tokens += outputText;
+            } else {
+              usageBuffer.output_text_tokens += outputTokens;
+            }
+
+            usageBuffer.last_usage = usage;
+
+            const cost = calculateOpenAICost(usageBuffer);
+            log(`📩 Usage Updated: ${JSON.stringify(usageBuffer)}, Cost: $${cost}`);
+          }
+          else {
+            // Other mirrored events from OpenAI if any
+            console.log("📨 Event:", msg); // inspectable in DevTools
+            log("📨 Event (stringified):", JSON.stringify(msg, null, 2));
+          }
+
+        } catch (err) {
+          log("⚠️ Failed to parse event:", err.message);
+        }
+      };
+
+      // Capture local mic audio
+      localStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+      localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
+
+      // Create and send SDP offer
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+
+      const sdpRes = await fetch(`https://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${client_secret}`,
+          "Content-Type": "application/sdp",
+          "OpenAI-Beta": "realtime=v1",
+        },
+        body: offer.sdp,
+      });
+
+      if (!sdpRes.ok) throw new Error(`SDP exchange failed: ${sdpRes.status} ${await sdpRes.text()}`);
+
+      const answerSdp = await sdpRes.text();
+      await pc.setRemoteDescription({ type: "answer", sdp: answerSdp });
+
+      log("✅ Connected. Speak into your mic; the model will reply with audio.");
+      document.getElementById("stop").disabled = false;
+    }
+
+    function stop() {
+      document.getElementById("stop").disabled = true;
+
+      try { pc?.getSenders().forEach((s) => s.track?.stop()); pc?.close(); } catch {}
+      try { localStream?.getTracks().forEach((t) => t.stop()); } catch {}
+
+      pc = null;
+      localStream = null;
+
+      log("🛑 Stopped.");
+      document.getElementById("start").disabled = false;
+    }
+
+    document.getElementById("start").onclick = () => start().catch((err) => {
+      log("ERROR:", err.message);
+      console.error(err);
+      document.getElementById("start").disabled = false;
+    });
+
+    document.getElementById("stop").onclick = stop;
+  </script>
+</body>
+</html>
