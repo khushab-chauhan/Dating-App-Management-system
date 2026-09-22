@@ -35,7 +35,19 @@ from .models import Chat
 from .models import Message
 
 activity_logger = logging.getLogger(__name__)
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL")
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"), base_url=OPENAI_BASE_URL if OPENAI_BASE_URL else None)
+
+def get_chat_model():
+    model = os.getenv("CHAT_MODEL", "gpt-4o-mini")
+    base_url = os.getenv("OPENAI_BASE_URL", "")
+    # Auto-map unsupported/deprecated Groq models to active working Groq models
+    if "groq.com" in base_url:
+        if "llama-3.3" in model or "gpt-4o" in model or not model:
+            return "qwen/qwen3.8-27b"
+    return model
+
+CHAT_MODEL = get_chat_model()
 
 class ImageGenerationConsumer(AsyncWebsocketConsumer):
     """
@@ -215,6 +227,10 @@ class ChatConsumer(AsyncWebsocketConsumer):
             "I'd love to create an image for you, but you need at least 2 tokens.",
             "You do not have an active subscription. Please subscribe to continue chatting with me! 😊",
             "__GENERATE_IMAGE__",
+            # --- Fallback / error messages that should never be fed back to the LLM ---
+            "I'm sorry, something went wrong while processing your message.",
+            "I'm sorry, something went wrong while generating the image prompt.",
+            "something went wrong",
         ]
 
         # --- Extract chat_id from URL ---
@@ -491,13 +507,9 @@ class ChatConsumer(AsyncWebsocketConsumer):
         activity_logger.info(f"[RECEIVE] User {getattr(self, 'user_id', None)} in chat {getattr(self, 'chat_id', None)} received message: {text_data}")
         data = json.loads(text_data)
         message_text = data.get("message", "")
-        message_type = data.get("message_type")
+        message_type = data.get("message_type") or "text"
         message_id = data.get("message_id")
         attachments = data.get("attachments", [])
-
-        if not message_type:
-            activity_logger.error("Message type is required.")
-            return
 
         if message_id:
             activity_logger.info(f"Updating existing message {message_id}")
@@ -1155,6 +1167,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         )
         history = []
         last_role = None
+        last_assistant_content = None  # track last assistant reply to deduplicate loops
 
         for msg in reversed(messages):
             human_msg = msg["human_message"] or ""
@@ -1167,7 +1180,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
             # 🧩 AVATAR (AI) messages
             if avatar_msg:
-                # ⚠️ Skip system warning / subscription-related messages
+                # ⚠️ Skip system warning / subscription-related / error messages
                 lower_msg = avatar_msg.lower()
                 if lower_msg in self.system_warning_phrases or any(phrase.lower() in lower_msg for phrase in self.system_warning_phrases):
                     continue
@@ -1175,8 +1188,21 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 if last_role == "assistant":
                     continue
 
+                # 🧹 Sanitize tool_call / function-call artefacts stored in DB
+                #    so they never confuse the LLM in subsequent turns.
+                _tool_call_kws = ["<tool_call>", "<function=generate_image", "[generate_image]"]
+                if any(kw in lower_msg for kw in _tool_call_kws):
+                    # Replace with a neutral emoji so the turn-structure stays valid
+                    avatar_msg = "😊"
+
+                # 🔁 Deduplicate: skip if this assistant reply is identical to the last one
+                #    (prevents repetition loops building up from stuck responses in the DB)
+                if avatar_msg == last_assistant_content:
+                    continue
+
                 history.append({"role": "assistant", "content": avatar_msg})
                 last_role = "assistant"
+                last_assistant_content = avatar_msg
 
         # ✅ Ensure last entry is always user before sending to AI
         if history and history[-1]["role"] == "assistant":
@@ -1223,11 +1249,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
         activity_logger.info(f"Avatar base prompt before context: {chat_prompt}")
         if saved_message:
+            _last_msg = self.avatar_last_message or ""
+            # 🧹 Don't leak tool_call artefacts into the system prompt
+            _tool_call_kws = ["<tool_call>", "<function=generate_image", "[generate_image]"]
+            if any(kw in _last_msg.lower() for kw in _tool_call_kws):
+                _last_msg = "[sent a photo]"
 
-            if not self.avatar_last_message in self.system_warning_phrases or not any(phrase.lower() in self.avatar_last_message.lower() for phrase in self.system_warning_phrases):
+            if not _last_msg in self.system_warning_phrases and not any(phrase.lower() in _last_msg.lower() for phrase in self.system_warning_phrases):
                 chat_prompt += (
                     f'\n\nREFERENCE CONTEXT: The last thing you (the avatar) said was: '
-                    f'"{self.avatar_last_message}". '
+                    f'"{_last_msg}". '
                     f'If the user’s current message refers to it, continue naturally.'
                 )
             chat_prompt += (
@@ -1273,15 +1304,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
         if history:
             messages.extend(history)
 
-        # Ask GPT
-        response = await asyncio.to_thread(
-            client.chat.completions.create,
-            model="gpt-4o-mini",
-            messages=messages,
-            temperature=0.9,
-        )
-
-        return response.choices[0].message.content.strip()
+        # Ask GPT with fallback
+        try:
+            response = await asyncio.to_thread(
+                client.chat.completions.create,
+                model=get_chat_model(),
+                messages=messages,
+                temperature=0.9,
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            activity_logger.error(f"Error generating theme starter from OpenAI: {e}")
+            return f"Hey! How has your day been treating you?"
 
 
     async def generate_ai_prompt(self, full_prompt_text):
@@ -1302,17 +1336,17 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
             response = await asyncio.to_thread(
                 client.chat.completions.create,
-                model="gpt-4o-mini",
+                model=get_chat_model(),
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": full_prompt_text},
                 ],
                 temperature=0.7,
             )
-            usage = response.usage
-            prompt_tokens = usage.prompt_tokens
-            completion_tokens = usage.completion_tokens
-            total_tokens = usage.total_tokens
+            usage = getattr(response, "usage", None)
+            prompt_tokens = getattr(usage, "prompt_tokens", 0) if usage else 0
+            completion_tokens = getattr(usage, "completion_tokens", 0) if usage else 0
+            total_tokens = getattr(usage, "total_tokens", 0) if usage else 0
             input_price = 0.15 / 1_000_000
             output_price = 0.60 / 1_000_000
             input_cost = prompt_tokens * input_price
@@ -1333,19 +1367,91 @@ class ChatConsumer(AsyncWebsocketConsumer):
             activity_logger.error("Error generating AI prompt", exc_info=True)
             return "I'm sorry, something went wrong while generating the image prompt."
 
+    # Patterns that various LLMs use instead of the plain __GENERATE_IMAGE__ token
+    _IMAGE_TRIGGER_PATTERNS = [
+        "__GENERATE_IMAGE__",
+        "<tool_call>",
+        "<function=generate_image",
+        "generate_image",
+        "[generate_image]",
+        "```generate_image",
+    ]
+
+    @staticmethod
+    def _normalize_ai_reply(raw: str) -> str:
+        """
+        Normalize model output so that any variant of an image-generation
+        signal (tool-call XML, markdown fences, etc.) is collapsed to the
+        single canonical token ``__GENERATE_IMAGE__`` that the rest of the
+        pipeline expects.
+        """
+        stripped = raw.strip()
+        lower = stripped.lower()
+        # Exact match first
+        if stripped == "__GENERATE_IMAGE__":
+            return "__GENERATE_IMAGE__"
+        # Any output that contains a tool-call / function-call reference
+        image_keywords = [
+            "<tool_call>", "<function=generate_image", "generate_image",
+            "[generate_image]", "```generate_image",
+        ]
+        if any(kw in lower for kw in image_keywords):
+            activity_logger.info(
+                "Model returned a tool-call variant for image generation; "
+                f"normalising to __GENERATE_IMAGE__. Raw output: {stripped!r}"
+            )
+            return "__GENERATE_IMAGE__"
+        return stripped
+
+    @staticmethod
+    def _sanitize_history(history: list) -> list:
+        """
+        Scrub any previously-stored tool_call / poisoned / error assistant messages
+        from the conversation history before sending to the LLM.
+        Also deduplicates consecutive identical assistant replies to prevent loops.
+        """
+        # Phrases that should never appear in the context window as assistant turns
+        _bad_phrases = [
+            "<tool_call>", "<function=generate_image", "[generate_image]",
+            "something went wrong",
+            "i'm sorry, something went wrong",
+        ]
+        sanitized = []
+        last_assistant_content = None
+        for msg in history:
+            if msg.get("role") == "assistant":
+                content = msg.get("content") or ""
+                lower = content.lower()
+
+                # Drop tool-call artefacts
+                if any(kw in lower for kw in _bad_phrases):
+                    # Keep turn-structure intact with a neutral placeholder
+                    sanitized.append({"role": "assistant", "content": "😊"})
+                    last_assistant_content = "😊"
+                    continue
+
+                # Deduplicate consecutive identical assistant replies (stuck-loop guard)
+                if content == last_assistant_content:
+                    continue
+
+                last_assistant_content = content
+            sanitized.append(msg)
+        return sanitized
+
     async def generate_ai_response(self, history):
+        history = self._sanitize_history(history)
         activity_logger.info(f"History for the avatar till now is: {history}")
         try:
             response = await asyncio.to_thread(
                 client.chat.completions.create,
-                model="gpt-4o-mini",
+                model=get_chat_model(),
                 messages=history,
                 temperature=0.7,
             )
-            usage = response.usage
-            prompt_tokens = usage.prompt_tokens
-            completion_tokens = usage.completion_tokens
-            total_tokens = usage.total_tokens
+            usage = getattr(response, "usage", None)
+            prompt_tokens = getattr(usage, "prompt_tokens", 0) if usage else 0
+            completion_tokens = getattr(usage, "completion_tokens", 0) if usage else 0
+            total_tokens = getattr(usage, "total_tokens", 0) if usage else 0
             input_price = 0.15 / 1_000_000
             output_price = 0.60 / 1_000_000
             input_cost = prompt_tokens * input_price
@@ -1361,7 +1467,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 completion_tokens,
             )
             activity_logger.info(f"AI response generated with {total_tokens} tokens (Input: {prompt_tokens}, Output: {completion_tokens}) costing ${total_cost:.6f}")
-            return response.choices[0].message.content.strip()
+            raw_reply = response.choices[0].message.content.strip()
+            return self._normalize_ai_reply(raw_reply)
         except Exception:
             activity_logger.error("Error generating AI response", exc_info=True)
             return "I'm sorry, something went wrong while processing your message."
@@ -1552,7 +1659,7 @@ def generate_reengagement_message(avatar, chat):
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=get_chat_model(),
             messages=api_messages,
             temperature=0.7,
             max_tokens=50
